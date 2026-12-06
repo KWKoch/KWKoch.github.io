@@ -1,20 +1,59 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Squatch Squad Studios | Browser games</title>
+<title>Squatch Squad Studios | Browser and mobile games</title>
 <meta name="description" content="Squatch Squad Studios makes small, polished games you can play free in your browser or on your phone. Home of Neon Defense.">
 <meta name="google-adsense-account" content="ca-pub-4954431316761739">
 <link rel="icon" href="/assets/neon-defense-icon.png">
 <link rel="stylesheet" href="/assets/style.css"></head>
 <body>
-<header class="site"><a class="brand" href="/">Squatch Squad Studios</a><nav>
-<a href="/" aria-current="page">Home</a><a href="/neon-defense.html">Neon Defense</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></nav></header>
-<main>
-<h1>Games you can pick up and play in minutes</h1>
-<p>Squatch Squad Studios is a small independent game studio. We build free-to-play games that run right in your browser and on your phone, with no download required.</p>
-<div class="card"><img src="/assets/neon-defense-icon.png" alt="Neon Defense icon" width="96" height="96"><div><h3>Neon Defense</h3><p style="margin:0 0 10px">A neon-vector space defense game. Hold the line against waves of invaders, command your turret and upgrade your arsenal across five worlds.</p><a class="btn" href="/neon-defense.html">Learn more</a> &nbsp; <a href="https://neon.squatchsquad.games/">Play now</a></div></div>
-<h2>Why we make games this way</h2>
-<p>We like games that start fast, respect your time and look good on a phone screen. Everything we publish is free to try, runs in a normal browser, and keeps your data to the minimum needed to save your progress. You can read exactly what we collect in our <a href="/privacy.html">Privacy Policy</a>.</p>
-<p>More games are in development. Questions or feedback are always welcome on the <a href="/contact.html">Contact</a> page.</p>
+<header class="site"><a class="brand" href="/">Squatch Squad Studios</a><nav aria-label="Main"><a href="/" aria-current="page"><span class="l">Home</span><span class="s">Home</span></a><a href="/neon-defense.html"><span class="l">Neon Defense</span><span class="s">Neon</span></a><a href="/#in-development"><span class="l">In Development</span><span class="s">Soon</span></a><a href="/about.html"><span class="l">About</span><span class="s">About</span></a><a href="/contact.html"><span class="l">Contact</span><span class="s">Contact</span></a><a href="/privacy.html"><span class="l">Privacy</span><span class="s">Privacy</span></a></nav></header>
+<main class="wide">
+<div class="hero"><div class="hero-copy">
+<p class="eyebrow"><span>Free to play</span> <span>&middot; Browser</span> <span>&middot; Android</span> <span>&middot; iPhone</span></p>
+<h1>Neon Defense</h1>
+<p class="lead-p">Hold the line against streaming waves of invaders. Aim your turret, drag weapons onto the field and survive Elite runs across five worlds.</p>
+<p class="cta"><a class="btn" href="https://neon.squatchsquad.games/">Play now</a><a class="btn alt" href="#join">Join the test group</a></p></div>
+<div class="phone"><video autoplay muted loop playsinline preload="metadata" poster="/assets/neon-defense-demo-poster.jpg" aria-label="Neon Defense gameplay demo on an Elite level">
+<source src="/assets/neon-defense-demo.webm" type="video/webm"><source src="/assets/neon-defense-demo.mp4" type="video/mp4"></video></div></div>
+<section><h2>About the studio</h2>
+<p>Squatch Squad Studios is a small independent game studio. We build free-to-play games that run right in your browser and on your phone, with no download required. Everything we publish keeps your data to the minimum needed to save your progress. You can read exactly what we collect in our <a href="/privacy.html">Privacy Policy</a>.</p></section>
+<section id="in-development"><h2>In development</h2>
+<p class="sub">What Squatch Squad Studios is working on next.</p>
+<div class="grid">
+<article class="tile"><span class="tag">In development</span><h3>Critter Merge</h3><p>A merge-and-drop puzzler with a cast of deep-forest animals.</p></article>
+<article class="tile"><span class="tag">Built, in testing</span><h3>Squatch Dash</h3><p>An endless runner through the forest.</p></article>
+<article class="tile"><span class="tag">In development</span><h3>Rise of the Ruckus</h3><p>A reverse tower defense where you lead the attack.</p></article>
+</div></section>
+<section class="signup" id="join"><h2>Join the test group</h2>
+<p>Help us test Neon Defense and our next games on Android and iPhone. Tell us which phone you use so we only send you invites that work on your device.</p>
+<form class="lead" novalidate>
+<label for="join-em">Email</label>
+<input id="join-em" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<fieldset><legend>Which phone will you test on?</legend>
+<label class="pill"><input type="radio" name="phone" value="Android" required><span>Android</span></label>
+<label class="pill"><input type="radio" name="phone" value="iPhone"><span>iPhone</span></label>
+<label class="pill"><input type="radio" name="phone" value="Both"><span>Both</span></label></fieldset>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Request a test invite</button>
+<p class="fine">We use your email and phone type only to send test invites and updates about our games. Unsubscribe any time. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+<p class="msg" role="status" aria-live="polite"></p>
+</form></section>
 </main>
-<footer class="site"><div>&copy; 2026 Squatch Squad Studios</div><div><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div></footer>
+<script>
+document.querySelectorAll('form.lead').forEach(function(f){
+f.addEventListener('submit',function(e){e.preventDefault();
+var m=f.querySelector('.msg'),em=f.email.value.trim(),ph=f.phone.value;
+m.className='msg';
+if(f.website.value){return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Please enter a valid email address.';m.className='msg err';return}
+if(!ph){m.textContent='Please choose Android, iPhone or Both.';m.className='msg err';return}
+var b=f.querySelector('button');b.disabled=true;
+var d=new URLSearchParams();d.append('entry.430004640',em);d.append('entry.1849894470',ph);
+fetch('https://docs.google.com/forms/d/e/1FAIpQLSedm-1I83qYjKsV317gBq8AfokpbtPtWCGNEWCbOwa1e7F2gQ/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()})
+.then(function(){f.reset();m.textContent="You're on the list! We'll email you when test invites open.";m.className='msg ok'})
+.catch(function(){m.textContent='Something went wrong. Please try again or email us from the Contact page.';m.className='msg err'})
+.finally(function(){b.disabled=false});
+})});
+</script>
+<footer class="site"><div>&copy; 2026 Squatch Squad Studios</div><div class="fl"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></div></footer>
 </body></html>
