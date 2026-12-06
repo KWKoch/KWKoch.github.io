@@ -25,7 +25,7 @@
 <article class="tile"><span class="tag">In development</span><h3>Rise of the Ruckus</h3><p>A reverse tower defense where you lead the attack.</p></article>
 </div></section>
 <section class="signup" id="join"><h2>Join the test group, get 150 free gems</h2>
-<p>Help us test Neon Defense and our next games on Android and iPhone. Join and you get a bonus code worth <strong>150 gems</strong> to use in the game, plus early test invites for your device. Tell us which phone you use so we only send invites that work.</p>
+<p>Help us test Neon Defense and our next games on Android and iPhone. Join and you get a gift of <strong>150 gems</strong> tied to your Google email, claimable once in the game, plus early test invites for your device. Tell us which phone you use so we only send invites that work.</p>
 <form class="lead" novalidate>
 <label for="join-em">Email</label>
 <input id="join-em" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
@@ -35,7 +35,7 @@
 <label class="pill"><input type="radio" name="phone" value="Both"><span>Both</span></label></fieldset>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn" type="submit">Join and get my gems</button>
-<p class="fine">Gems are a free in-game bonus. We use your email and phone type only to send test invites and updates about our games. Unsubscribe any time. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+<p class="fine">Use the email of the Google account you play with. Gems are a free in-game bonus. We use your email and phone type only to send test invites and updates about our games. Unsubscribe any time. See our <a href="/privacy.html">Privacy Policy</a>.</p>
 <p class="msg" role="status" aria-live="polite"></p>
 </form></section>
 </main>
@@ -50,7 +50,7 @@ if(!ph){m.textContent='Please choose Android, iPhone or Both.';m.className='msg 
 var b=f.querySelector('button');b.disabled=true;
 var d=new URLSearchParams();d.append('entry.430004640',em);d.append('entry.1849894470',ph);
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSedm-1I83qYjKsV317gBq8AfokpbtPtWCGNEWCbOwa1e7F2gQ/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()})
-.then(function(){f.reset();m.innerHTML="You're on the list! Your bonus code is <strong class='code'>TESTSQUAD</strong>. Sign in to the game with Google, open the Shop and tap Redeem a code for 150 gems (one use per account). We'll email your test invite when it's ready.";m.className='msg ok'})
+.then(function(){f.reset();m.innerHTML="You're on the list! Sign in to the game with the Google account for <strong>"+em.replace(/[<>&\"']/g,'')+"</strong>, open the Shop and tap <strong>Claim gift</strong> for 150 gems. The gift is tied to that email, one per account. We'll email your test invite when it's ready.";m.className='msg ok'})
 .catch(function(){m.textContent='Something went wrong. Please try again or email us from the Contact page.';m.className='msg err'})
 .finally(function(){b.disabled=false});
 })});
