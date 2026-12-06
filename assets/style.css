@@ -68,3 +68,6 @@ main.wide{max-width:1040px}
 
 @media(max-width:620px){header.site nav{gap:0}header.site nav a{padding:7px 7px;font-size:13.5px}.eyebrow{font-size:12px;letter-spacing:.04em}.cta .btn{padding:10px 18px}.cta{gap:10px}}
 .eyebrow span{white-space:nowrap}
+
+.code{display:inline-block;padding:2px 10px;border:1px dashed var(--cyan);border-radius:8px;color:var(--cyan);letter-spacing:.12em;user-select:all}
+.msg{line-height:1.5}

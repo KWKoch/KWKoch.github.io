@@ -12,7 +12,7 @@
 <p class="eyebrow"><span>Free to play</span> <span>&middot; Browser</span> <span>&middot; Android</span> <span>&middot; iPhone</span></p>
 <h1>Neon Defense</h1>
 <p class="lead-p">Hold the line against streaming waves of invaders. Aim your turret, drag weapons onto the field and survive Elite runs across five worlds.</p>
-<p class="cta"><a class="btn" href="https://neon.squatchsquad.games/">Play now</a><a class="btn alt" href="#join">Join the test group</a></p></div>
+<p class="cta"><a class="btn" href="https://neon.squatchsquad.games/">Sign in &amp; play</a><a class="btn alt" href="#join">Get 150 free gems</a></p></div>
 <div class="phone"><video autoplay muted loop playsinline preload="metadata" poster="/assets/neon-defense-demo-poster.jpg" aria-label="Neon Defense gameplay demo on an Elite level">
 <source src="/assets/neon-defense-demo.webm" type="video/webm"><source src="/assets/neon-defense-demo.mp4" type="video/mp4"></video></div></div>
 <div class="prose">
@@ -37,10 +37,10 @@
 <h2>Replay value</h2>
 <p>Harder Elite runs add tactics such as pincer attacks from both edges, heavy surges, ambushes close to the line, and armored convoys that carry reinforcements. A Codex tracks every enemy you meet and what each is weak to, and achievements award talent points you can spend on commander specialties.</p>
 <h2>Where to play</h2>
-<p>Neon Defense is free to play in any modern browser at <a href="https://neon.squatchsquad.games/">neon.squatchsquad.games</a> and can be installed to your home screen as an app. The browser version asks you to sign in with Google so your progress saves to the cloud and follows you between devices. An Android version is also available on Google Play. See the <a href="/privacy.html">Privacy Policy</a> for what each version stores.</p>
+<p>Neon Defense is free to play in any modern browser at <a href="https://neon.squatchsquad.games/">neon.squatchsquad.games</a> and can be installed to your home screen as an app. The browser version requires you to sign in with Google (there is no guest mode) so your progress saves to the cloud and follows you between devices. An Android version is also available on Google Play. See the <a href="/privacy.html">Privacy Policy</a> for what each version stores.</p>
 </div>
-<section class="signup" id="join"><h2>Join the test group</h2>
-<p>Help us test Neon Defense and our next games on Android and iPhone. Tell us which phone you use so we only send you invites that work on your device.</p>
+<section class="signup" id="join"><h2>Join the test group, get 150 free gems</h2>
+<p>Help us test Neon Defense and our next games on Android and iPhone. Join and you get a bonus code worth <strong>150 gems</strong> to use in the game, plus early test invites for your device. Tell us which phone you use so we only send invites that work.</p>
 <form class="lead" novalidate>
 <label for="join-em">Email</label>
 <input id="join-em" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
@@ -49,8 +49,8 @@
 <label class="pill"><input type="radio" name="phone" value="iPhone"><span>iPhone</span></label>
 <label class="pill"><input type="radio" name="phone" value="Both"><span>Both</span></label></fieldset>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn" type="submit">Request a test invite</button>
-<p class="fine">We use your email and phone type only to send test invites and updates about our games. Unsubscribe any time. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+<button class="btn" type="submit">Join and get my gems</button>
+<p class="fine">Gems are a free in-game bonus. We use your email and phone type only to send test invites and updates about our games. Unsubscribe any time. See our <a href="/privacy.html">Privacy Policy</a>.</p>
 <p class="msg" role="status" aria-live="polite"></p>
 </form></section>
 </main>
@@ -65,7 +65,7 @@ if(!ph){m.textContent='Please choose Android, iPhone or Both.';m.className='msg 
 var b=f.querySelector('button');b.disabled=true;
 var d=new URLSearchParams();d.append('entry.430004640',em);d.append('entry.1849894470',ph);
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSedm-1I83qYjKsV317gBq8AfokpbtPtWCGNEWCbOwa1e7F2gQ/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()})
-.then(function(){f.reset();m.textContent="You're on the list! We'll email you when test invites open.";m.className='msg ok'})
+.then(function(){f.reset();m.innerHTML="You're on the list! Your bonus code is <strong class='code'>TESTSQUAD</strong>. Sign in to the game with Google, open the Shop and tap Redeem a code for 150 gems (one use per account). We'll email your test invite when it's ready.";m.className='msg ok'})
 .catch(function(){m.textContent='Something went wrong. Please try again or email us from the Contact page.';m.className='msg err'})
 .finally(function(){b.disabled=false});
 })});
